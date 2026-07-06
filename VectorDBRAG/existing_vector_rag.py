@@ -20,6 +20,7 @@ google_api_key = os.getenv("GOOGLE_API_KEY")
 if not google_api_key:
     print("[Warning] GOOGLE_API_KEY not set in environment.")
 
+os.environ["GOOGLE_API_KEY"] = google_api_key
 # Make sure you provide your actual text path or create a temporary one
 TEXT_PATH = "your_file.txt" 
 if not os.path.exists(TEXT_PATH):

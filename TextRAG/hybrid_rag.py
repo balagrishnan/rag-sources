@@ -24,6 +24,8 @@ if not google_api_key:
 if not hf_api_token:
     print("[Warning] HUGGINGFACEHUB_API_TOKEN not set in environment.")
 
+os.environ["GOOGLE_API_KEY"] = google_api_key
+os.environ["HUGGINGFACEHUB_API_TOKEN"] = hf_api_token
 # ==========================================
 # 2. DOCUMENT INGESTION
 # ==========================================
