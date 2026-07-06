@@ -15,7 +15,10 @@ from langchain_classic.chains.combine_documents import create_stuff_documents_ch
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-os.environ["GOOGLE_API_KEY"] = ""
+# Read API keys from environment variables
+google_api_key = os.getenv("GOOGLE_API_KEY")
+if not google_api_key:
+    print("[Warning] GOOGLE_API_KEY not set in environment.")
 
 # Make sure you provide your actual text path or create a temporary one
 TEXT_PATH = "your_file.txt" 

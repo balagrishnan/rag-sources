@@ -14,8 +14,13 @@ from langchain_core.documents import Document
 # ==========================================
 # 1. PROVIDE YOUR SECURE API KEYS
 # ==========================================
-os.environ["GOOGLE_API_KEY"] = "" 
-os.environ["HUGGINGFACEHUB_API_TOKEN"] = "" 
+# Read API keys from environment variables
+google_api_key = os.getenv("GOOGLE_API_KEY")
+hf_api_token = os.getenv("HUGGINGFACEHUB_API_TOKEN")
+if not google_api_key:
+    print("[Warning] GOOGLE_API_KEY not set in environment.")
+if not hf_api_token:
+    print("[Warning] HUGGINGFACEHUB_API_TOKEN not set in environment.")
 
 # ==========================================
 # 2. DOCUMENT INGESTION (Using raw Document objects directly)

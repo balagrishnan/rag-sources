@@ -10,8 +10,13 @@ from langchain_core.output_parsers import StrOutputParser
 
 # 1. API Configuration
 # Replace these with your actual keys or rely on system environment variables
-os.environ["GOOGLE_API_KEY"] = ""
-os.environ["HUGGINGFACEHUB_API_TOKEN"] = ""
+# Read API keys from environment variables
+google_api_key = os.getenv("GOOGLE_API_KEY")
+hf_api_token = os.getenv("HUGGINGFACEHUB_API_TOKEN")
+if not google_api_key:
+    print("[Warning] GOOGLE_API_KEY not set in environment.")
+if not hf_api_token:
+    print("[Warning] HUGGINGFACEHUB_API_TOKEN not set in environment.")
 
 def create_web_rag_pipeline(web_path: str):
     print("--- Ingesting and Processing web Document ---")
