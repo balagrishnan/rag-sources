@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv # Highly recommended to load a .env file if you use one
 from langchain_community.document_loaders import Docx2txtLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEndpointEmbeddings
@@ -7,6 +8,10 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
+
+# Optional: Load .env file automatically if it exists in your project directory
+load_dotenv()
+
 
 # 1. API Configuration
 # Replace these with your actual keys or rely on system environment variables
@@ -17,9 +22,6 @@ if not google_api_key:
     print("[Warning] GOOGLE_API_KEY not set in environment.")
 if not hf_api_token:
     print("[Warning] HUGGINGFACEHUB_API_TOKEN not set in environment.")
-
-os.environ["GOOGLE_API_KEY"] = google_api_key
-os.environ["HUGGINGFACEHUB_API_TOKEN"] = hf_api_token
 
 def create_text_rag_pipeline(text_path: str):
     print("--- Ingesting and Processing text Document ---")

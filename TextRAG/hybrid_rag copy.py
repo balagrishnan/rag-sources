@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv # Highly recommended to load a .env file if you use one
 # Modern LangChain updates: No more langchain_community for vector stores or core chains
 from langchain_chroma import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -10,6 +11,9 @@ from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.chains.retrieval import create_retrieval_chain
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.documents import Document
+
+# Optional: Load .env file automatically if it exists in your project directory
+load_dotenv()
 
 # ==========================================
 # 1. PROVIDE YOUR SECURE API KEYS

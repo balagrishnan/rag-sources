@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv # Highly recommended to load a .env file if you use one
 from langchain_chroma import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -12,6 +13,10 @@ from langchain_classic.chains import create_retrieval_chain
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.documents import Document
+
+# Optional: Load .env file automatically if it exists in your project directory
+load_dotenv()
+
 
 # ==========================================
 # 1. PROVIDE YOUR SECURE API KEYS

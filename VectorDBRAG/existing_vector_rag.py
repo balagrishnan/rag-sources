@@ -3,6 +3,7 @@ import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 import os
+from dotenv import load_dotenv # Highly recommended to load a .env file if you use one
 from langchain_community.document_loaders import TextLoader
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
@@ -14,6 +15,10 @@ from langchain_classic.chains.combine_documents import create_stuff_documents_ch
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
+
+# Optional: Load .env file automatically if it exists in your project directory
+load_dotenv()
+
 
 # Read API keys from environment variables
 google_api_key = os.getenv("GOOGLE_API_KEY")
